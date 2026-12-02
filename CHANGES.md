@@ -1,12 +1,13 @@
 # Changelog
 
-## 1.1.1 (Unreleased)
+## 1.2.0 (Unreleased)
 
 Contributors to this version: Joseph Siddons (@jtsiddons)
 
 ### Internal Changes
 
-* Support Python 3.14 (#47).
+* Drop support for python 3.9 and 3.10, update type annotation syntax (#48).
+* Support Python 3.15 (#47).
 
 ## 1.1.0 (2025-11-03)
 

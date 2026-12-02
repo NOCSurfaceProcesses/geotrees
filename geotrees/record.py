@@ -26,7 +26,6 @@ with OctTree classes.
 """
 
 from datetime import datetime
-from typing import Optional
 
 from geotrees.distance_metrics import haversine
 from geotrees.utils import LatitudeError
@@ -69,8 +68,8 @@ class Record:
         self,
         lon: float,
         lat: float,
-        datetime: Optional[datetime] = None,
-        uid: Optional[str] = None,
+        datetime: datetime | None = None,
+        uid: str | None = None,
         fix_lon: bool = True,
         **data,
     ) -> None:
@@ -160,7 +159,7 @@ class SpaceTimeRecord:
         lon: float,
         lat: float,
         datetime: datetime,
-        uid: Optional[str] = None,
+        uid: str | None = None,
         fix_lon: bool = True,
         **data,
     ) -> None:

@@ -22,13 +22,17 @@ returned.
 
 from bisect import bisect
 from datetime import date, datetime
-from typing import List, TypeVar, Union
+from typing import TypeAlias, TypeVar
 from warnings import warn
 
-from numpy import argmin
+import numpy as np
 
 
-Numeric = TypeVar("Numeric", int, float, datetime, date)
+NumericType: TypeAlias = int | float | np.integer | np.floating
+DateTimeType: TypeAlias = date | datetime
+NumericOrDatetime = TypeVar(
+    "NumericOrDatetime", NumericType, DateTimeType, np.datetime64
+)
 
 
 class SortedWarning(Warning):
@@ -43,7 +47,10 @@ class SortedError(Exception):
     pass
 
 
-def _find_nearest(vals: List[Numeric], test: Numeric) -> int:
+def _find_nearest(
+    vals: list[NumericOrDatetime],
+    test: NumericOrDatetime,
+) -> int:
     i = bisect(vals, test)  # Position that test would be inserted
 
     # Handle edges
@@ -53,14 +60,14 @@ def _find_nearest(vals: List[Numeric], test: Numeric) -> int:
         return len(vals) - 1
 
     test_idx = [i - 1, i]
-    return test_idx[argmin([abs(test - vals[j]) for j in test_idx])]
+    return test_idx[np.argmin([abs(test - vals[j]) for j in test_idx])]
 
 
 def find_nearest(
-    vals: List[Numeric],
-    test: Union[Numeric, List[Numeric]],
+    vals: list[NumericOrDatetime],
+    test: list[NumericOrDatetime],
     check_sorted: bool = True,
-) -> Union[int, List[int]]:
+) -> list[int]:
     """
     Find the nearest value in a list of values for each test value.
 
@@ -72,11 +79,11 @@ def find_nearest(
 
     Parameters
     ----------
-    vals : list[Numeric]
+    vals : list[NumericOrDatetime]
         List of values - this is the pool of values for which we are looking
         for a nearest match. This list MUST be sorted. Sortedness is not
         checked, nor is the list sorted.
-    test : Numeric | list[Numeric]
+    test : NumericOrDatetime | list[NumericOrDatetime]
         Query value(s)
     check_sorted : bool
         Optionally check that the input vals is sorted. Raises an error if set
@@ -84,7 +91,7 @@ def find_nearest(
 
     Returns
     -------
-    int | list[int]
+    list[int]
         Index, or list of indices, of nearest value, or values.
     """
     if check_sorted:
@@ -95,12 +102,14 @@ def find_nearest(
         warn("Not checking sortedness of data", SortedWarning)
 
     if not isinstance(test, list):
-        return _find_nearest(vals, test)
+        return [_find_nearest(vals, test)]
 
     return [_find_nearest(vals, t) for t in test]
 
 
-def _check_sorted(vals: list[Numeric]) -> bool:
+def _check_sorted(
+    vals: list[NumericOrDatetime],
+) -> bool:
     return all(vals[i + 1] >= vals[i] for i in range(len(vals) - 1)) or all(
         vals[i + 1] <= vals[i] for i in range(len(vals) - 1)
     )

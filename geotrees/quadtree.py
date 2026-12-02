@@ -19,8 +19,6 @@ Haversine distances for comparisons between records for identification of
 neighbours.
 """
 
-from typing import List, Optional
-
 from geotrees.record import Record
 from geotrees.shape import Ellipse, Rectangle
 
@@ -53,13 +51,13 @@ class QuadTree:
         boundary: Rectangle,
         capacity: int = 5,
         depth: int = 0,
-        max_depth: Optional[int] = None,
+        max_depth: int | None = None,
     ) -> None:
         self.boundary = boundary
         self.capacity = capacity
         self.depth = depth
         self.max_depth = max_depth
-        self.points: List[Record] = list()
+        self.points: list[Record] = list[Record]()
         self.divided: bool = False
         return None
 
@@ -237,8 +235,8 @@ class QuadTree:
     def query(
         self,
         rect: Rectangle,
-        points: Optional[List[Record]] = None,
-    ) -> List[Record]:
+        points: list[Record] | None = None,
+    ) -> list[Record]:
         """
         Get Records contained within the QuadTree that fall in a
         Rectangle
@@ -254,7 +252,7 @@ class QuadTree:
             within the bounds of rect.
         """
         if not points:
-            points = list()
+            points = list[Record]()
         if not self.boundary.intersects(rect):
             return points
 
@@ -273,8 +271,8 @@ class QuadTree:
     def query_ellipse(
         self,
         ellipse: Ellipse,
-        points: Optional[List[Record]] = None,
-    ) -> List[Record]:
+        points: list[Record] | None = None,
+    ) -> list[Record]:
         """
         Get Records contained within the QuadTree that fall in a
         Ellipse
@@ -290,7 +288,7 @@ class QuadTree:
             within the bounds of ellipse.
         """
         if not points:
-            points = list()
+            points = list[Record]()
         if not ellipse.nearby_rect(self.boundary):
             return points
 
@@ -310,10 +308,10 @@ class QuadTree:
         self,
         point: Record,
         dist: float,
-        points: Optional[List[Record]] = None,
+        points: list[Record] | None = None,
         exclude_self: bool = False,
         min_dist: float = 0.0,
-    ) -> List[Record]:
+    ) -> list[Record]:
         """
         Get all Records contained in the QuadTree that are nearby
         another query Record.
@@ -353,7 +351,7 @@ class QuadTree:
             returned Record.
         """
         if not points:
-            points = list()
+            points = list[Record]()
         if not self.boundary.nearby(point, dist):
             return points
 

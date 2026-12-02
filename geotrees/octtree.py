@@ -20,7 +20,6 @@ neighbours.
 """
 
 import datetime
-from typing import List, Optional
 
 from geotrees.record import SpaceTimeRecord
 from geotrees.shape import SpaceTimeEllipse, SpaceTimeRectangle
@@ -60,13 +59,13 @@ class OctTree:
         boundary: SpaceTimeRectangle,
         capacity: int = 5,
         depth: int = 0,
-        max_depth: Optional[int] = None,
+        max_depth: int | None = None,
     ) -> None:
         self.boundary = boundary
         self.capacity = capacity
         self.depth = depth
         self.max_depth = max_depth
-        self.points: list[SpaceTimeRecord] = list()
+        self.points: list[SpaceTimeRecord] = list[SpaceTimeRecord]()
         self.divided: bool = False
         return None
 
@@ -324,8 +323,8 @@ class OctTree:
     def query(
         self,
         rect: SpaceTimeRectangle,
-        points: Optional[List[SpaceTimeRecord]] = None,
-    ) -> List[SpaceTimeRecord]:
+        points: list[SpaceTimeRecord] | None = None,
+    ) -> list[SpaceTimeRecord]:
         """
         Get SpaceTimeRecords contained within the OctTree that fall in a
         SpaceTimeRectangle
@@ -336,12 +335,12 @@ class OctTree:
 
         Returns
         -------
-        List[SpaceTimeRecord]
+        list[SpaceTimeRecord]
             The SpaceTimeRecord values contained within the OctTree that fall
             within the bounds of rect.
         """
         if not points:
-            points = list()
+            points = list[SpaceTimeRecord]()
         if not self.boundary.intersects(rect):
             return points
 
@@ -360,8 +359,8 @@ class OctTree:
     def query_ellipse(
         self,
         ellipse: SpaceTimeEllipse,
-        points: Optional[List[SpaceTimeRecord]] = None,
-    ) -> List[SpaceTimeRecord]:
+        points: list[SpaceTimeRecord] | None = None,
+    ) -> list[SpaceTimeRecord]:
         """
         Get SpaceTimeRecords contained within the OctTree that fall in a
         SpaceTimeEllipse
@@ -372,12 +371,12 @@ class OctTree:
 
         Returns
         -------
-        List[SpaceTimeRecord]
+        list[SpaceTimeRecord]
             The SpaceTimeRecord values contained within the OctTree that fall
             within the bounds of ellipse.
         """
         if not points:
-            points = list()
+            points = list[SpaceTimeRecord]()
         if not ellipse.nearby_rect(self.boundary):
             return points
 
@@ -398,10 +397,10 @@ class OctTree:
         point: SpaceTimeRecord,
         dist: float,
         t_dist: datetime.timedelta,
-        points: Optional[List[SpaceTimeRecord]] = None,
+        points: list[SpaceTimeRecord] | None = None,
         exclude_self: bool = False,
         min_dist: float = 0.0,
-    ) -> List[SpaceTimeRecord]:
+    ) -> list[SpaceTimeRecord]:
         """
         Get all SpaceTimeRecords contained in the OctTree that are nearby
         another query SpaceTimeRecord.
@@ -427,7 +426,7 @@ class OctTree:
             query SpaceTimeRecord. Can be numeric if the OctTree boundaries,
             SpaceTimeRecords, and query SpaceTimeRecord have numeric datetime
             values and ranges.
-        points : List[SpaceTimeRecord] | None
+        points : list[SpaceTimeRecord] | None
             List of SpaceTimeRecords already found. Most use cases will be to
             not set this value, since it's main use is for passing onto the
             branch OctTrees.
@@ -448,7 +447,7 @@ class OctTree:
             the query SpaceTimeRecord.
         """
         if not points:
-            points = list()
+            points = list[SpaceTimeRecord]()
         if not self.boundary.nearby(point, dist, t_dist):
             return points
 

@@ -20,7 +20,6 @@ navigational information to DataFrames.
 """
 
 from math import acos, asin, atan2, cos, degrees, radians, sin, sqrt
-from typing import Tuple
 
 
 def gcd_slc(
@@ -140,8 +139,11 @@ def bearing(
 
 
 def destination(
-    lon: float, lat: float, bearing: float, distance: float
-) -> Tuple[float, float]:
+    lon: float,
+    lat: float,
+    bearing: float,
+    distance: float,
+) -> tuple[float, float]:
     """
     Compute destination of a great circle path.
 
@@ -190,7 +192,7 @@ def midpoint(
     lat0: float,
     lon1: float,
     lat1: float,
-) -> Tuple[float, float]:
+) -> tuple[float, float]:
     """
     Compute the midpoint of a great circle track
 

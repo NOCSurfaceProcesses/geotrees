@@ -21,8 +21,6 @@ Haversine distances are used for comparisons, so that the spherical geometry
 of the earth is accounted for.
 """
 
-from typing import List, Optional, Tuple
-
 from numpy import inf
 
 from geotrees.record import Record
@@ -54,7 +52,7 @@ class KDTree:
     """
 
     def __init__(
-        self, points: List[Record], depth: int = 0, max_depth: int = 20
+        self, points: list[Record], depth: int = 0, max_depth: int = 20
     ) -> None:
         self.depth = depth
         n_points = len(points)
@@ -131,7 +129,7 @@ class KDTree:
                 return True
         return False
 
-    def query(self, point) -> Tuple[List[Record], float]:
+    def query(self, point) -> tuple[list[Record], float]:
         """Find the nearest Record within the KDTree to a query Record"""
         # Perform two checks (-180, 180) and (0, 360) longitude
         if point.lon < 0:
@@ -149,11 +147,11 @@ class KDTree:
     def _query(
         self,
         point: Record,
-        current_best: Optional[List[Record]] = None,
+        current_best: list[Record] | None = None,
         best_distance: float = inf,
-    ) -> Tuple[List[Record], float]:
+    ) -> tuple[list[Record], float]:
         if current_best is None:
-            current_best = list()
+            current_best = list[Record]()
         if not self.split:
             for p in self.points:
                 dist = point.distance(p)

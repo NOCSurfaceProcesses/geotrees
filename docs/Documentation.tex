@@ -7,6 +7,7 @@
 \ifdefined\pdfimageresolution
     \pdfimageresolution= \numexpr \dimexpr1in\relax/\sphinxpxdimen\relax
 \fi
+\newdimen\sphinxremdimen\sphinxremdimen = 10pt
 %% let collapsible pdf bookmarks panel have high depth per default
 \PassOptionsToPackage{bookmarksdepth=5}{hyperref}
 
@@ -64,8 +65,8 @@
 
 
 \title{GeoTrees}
-\date{Nov 03, 2025}
-\release{1.1.0}
+\date{Dec 02, 2026}
+\release{1.2.0}
 \author{NOC Surface Processes}
 \newcommand{\sphinxlogo}{\vbox{}}
 \renewcommand{\releasename}{Release}
@@ -158,7 +159,7 @@ limitations under the License.
 \chapter{Installation}
 \label{\detokenize{installation:installation}}\label{\detokenize{installation::doc}}
 \sphinxAtStartPar
-\sphinxcode{\sphinxupquote{geotrees}} is available on PyPI. Versions of python between 3.9 and 3.14, inclusive, are supported,
+\sphinxcode{\sphinxupquote{geotrees}} is available on PyPI. Versions of python between 3.11 and 3.15, inclusive, are supported,
 however the recommended version of python is 3.13.
 
 \sphinxAtStartPar
@@ -342,17 +343,17 @@ single value.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{vals}} (\sphinxstyleliteralemphasis{\sphinxupquote{list}}\sphinxstyleliteralemphasis{\sphinxupquote{{[}}}\sphinxstyleliteralemphasis{\sphinxupquote{Numeric}}\sphinxstyleliteralemphasis{\sphinxupquote{{]}}}) \textendash{} List of values \sphinxhyphen{} this is the pool of values for which we are looking
+\sphinxstyleliteralstrong{\sphinxupquote{vals}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}{]}}) \textendash{} List of values \sphinxhyphen{} this is the pool of values for which we are looking
 for a nearest match. This list MUST be sorted. Sortedness is not
 checked, nor is the list sorted.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{test}} (\sphinxstyleliteralemphasis{\sphinxupquote{Numeric}}\sphinxstyleliteralemphasis{\sphinxupquote{ | }}\sphinxstyleliteralemphasis{\sphinxupquote{list}}\sphinxstyleliteralemphasis{\sphinxupquote{{[}}}\sphinxstyleliteralemphasis{\sphinxupquote{Numeric}}\sphinxstyleliteralemphasis{\sphinxupquote{{]}}}) \textendash{} Query value(s)
+\sphinxstyleliteralstrong{\sphinxupquote{test}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}{]}}) \textendash{} Query value(s)
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{check\_sorted}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Optionally check that the input vals is sorted. Raises an error if set
+\sphinxstyleliteralstrong{\sphinxupquote{check\_sorted}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}) \textendash{} Optionally check that the input vals is sorted. Raises an error if set
 to True (default), displays a warning if set to False.
 
 \end{itemize}
@@ -363,7 +364,7 @@ Index, or list of indices, of nearest value, or values.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-int | list{[}int{]}
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}\sphinxcode{\sphinxupquote{int}}{]}}
 
 \end{description}\end{quote}
 
@@ -462,23 +463,23 @@ for example where one would compare SST against neighbour values.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Horizontal coordinate
+\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Horizontal coordinate
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Vertical coordinate
+\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Vertical coordinate
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{datetime}} (\sphinxstyleliteralemphasis{\sphinxupquote{datetime}}\sphinxstyleliteralemphasis{\sphinxupquote{ | }}\sphinxstyleliteralemphasis{\sphinxupquote{None}}) \textendash{} Datetime of the record
+\sphinxstyleliteralstrong{\sphinxupquote{datetime}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{datetime}} | \DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}) \textendash{} Datetime of the record
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{uid}} (\sphinxstyleliteralemphasis{\sphinxupquote{str}}\sphinxstyleliteralemphasis{\sphinxupquote{ | }}\sphinxstyleliteralemphasis{\sphinxupquote{None}}) \textendash{} Unique Identifier
+\sphinxstyleliteralstrong{\sphinxupquote{uid}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{str}} | \DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}) \textendash{} Unique Identifier
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{fix\_lon}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Force longitude to \sphinxhyphen{}180, 180
+\sphinxstyleliteralstrong{\sphinxupquote{fix\_lon}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}) \textendash{} Force longitude to \sphinxhyphen{}180, 180
 
 \item {}
 \sphinxAtStartPar
@@ -550,25 +551,25 @@ for example where one would compare SST against neighbour values.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Horizontal coordinate (longitude).
+\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Horizontal coordinate (longitude).
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Vertical coordinate (latitude).
+\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Vertical coordinate (latitude).
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{datetime}} (\sphinxstyleliteralemphasis{\sphinxupquote{datetime.datetime}}) \textendash{} Datetime of the record. Can also be a numeric value such as pentad.
+\sphinxstyleliteralstrong{\sphinxupquote{datetime}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} Datetime of the record. Can also be a numeric value such as pentad.
 Comparisons between Records with datetime and Records with numeric
 datetime will fail.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{uid}} (\sphinxstyleliteralemphasis{\sphinxupquote{str}}\sphinxstyleliteralemphasis{\sphinxupquote{ | }}\sphinxstyleliteralemphasis{\sphinxupquote{None}}) \textendash{} Unique Identifier.
+\sphinxstyleliteralstrong{\sphinxupquote{uid}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{str}} | \DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}) \textendash{} Unique Identifier.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{fix\_lon}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Force longitude to \sphinxhyphen{}180, 180
+\sphinxstyleliteralstrong{\sphinxupquote{fix\_lon}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}) \textendash{} Force longitude to \sphinxhyphen{}180, 180
 
 \item {}
 \sphinxAtStartPar
@@ -691,23 +692,23 @@ A simple Ellipse Class for an ellipse on the surface of a sphere.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Horizontal centre of the Ellipse
+\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Horizontal centre of the Ellipse
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Vertical centre of the Ellipse
+\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Vertical centre of the Ellipse
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{a}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Length of the semi\sphinxhyphen{}major axis
+\sphinxstyleliteralstrong{\sphinxupquote{a}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Length of the semi\sphinxhyphen{}major axis
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{b}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Length of the semi\sphinxhyphen{}minor axis
+\sphinxstyleliteralstrong{\sphinxupquote{b}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Length of the semi\sphinxhyphen{}minor axis
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{theta}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Angle of the semi\sphinxhyphen{}major axis from horizontal anti\sphinxhyphen{}clockwise in radians
+\sphinxstyleliteralstrong{\sphinxupquote{theta}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Angle of the semi\sphinxhyphen{}major axis from horizontal anti\sphinxhyphen{}clockwise in radians
 
 \end{itemize}
 
@@ -773,19 +774,19 @@ A simple Rectangle class for GeoSpatial analysis. Defined by a bounding box.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{west}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Western boundary of the Rectangle
+\sphinxstyleliteralstrong{\sphinxupquote{west}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Western boundary of the Rectangle
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{east}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Eastern boundary of the Rectangle
+\sphinxstyleliteralstrong{\sphinxupquote{east}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Eastern boundary of the Rectangle
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{south}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Southern boundary of the Rectangle
+\sphinxstyleliteralstrong{\sphinxupquote{south}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Southern boundary of the Rectangle
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{north}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Northern boundary of the Rectangle
+\sphinxstyleliteralstrong{\sphinxupquote{north}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Northern boundary of the Rectangle
 
 \end{itemize}
 
@@ -942,31 +943,31 @@ dimension representing the height of the cylinder.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Horizontal centre of the SpaceTimeEllipse
+\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Horizontal centre of the SpaceTimeEllipse
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Vertical centre of the SpaceTimeEllipse
+\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Vertical centre of the SpaceTimeEllipse
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{a}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Length of the semi\sphinxhyphen{}major axis
+\sphinxstyleliteralstrong{\sphinxupquote{a}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Length of the semi\sphinxhyphen{}major axis
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{b}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Length of the semi\sphinxhyphen{}minor axis
+\sphinxstyleliteralstrong{\sphinxupquote{b}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Length of the semi\sphinxhyphen{}minor axis
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{theta}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Angle of the semi\sphinxhyphen{}major axis from horizontal anti\sphinxhyphen{}clockwise in radians
+\sphinxstyleliteralstrong{\sphinxupquote{theta}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Angle of the semi\sphinxhyphen{}major axis from horizontal anti\sphinxhyphen{}clockwise in radians
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{start}} (\sphinxstyleliteralemphasis{\sphinxupquote{datetime.datetime}}) \textendash{} Start date of the SpaceTimeEllipse
+\sphinxstyleliteralstrong{\sphinxupquote{start}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} Start date of the SpaceTimeEllipse
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{end}} (\sphinxstyleliteralemphasis{\sphinxupquote{datetime.datetime}}) \textendash{} Send date of the SpaceTimeEllipse
+\sphinxstyleliteralstrong{\sphinxupquote{end}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} Send date of the SpaceTimeEllipse
 
 \end{itemize}
 
@@ -1033,27 +1034,27 @@ a bounding box in space and time.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{west}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Western boundary of the SpaceTimeRectangle
+\sphinxstyleliteralstrong{\sphinxupquote{west}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Western boundary of the SpaceTimeRectangle
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{east}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Eastern boundary of the SpaceTimeRectangle
+\sphinxstyleliteralstrong{\sphinxupquote{east}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Eastern boundary of the SpaceTimeRectangle
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{south}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Southern boundary of the SpaceTimeRectangle
+\sphinxstyleliteralstrong{\sphinxupquote{south}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Southern boundary of the SpaceTimeRectangle
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{north}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Northern boundary of the SpaceTimeRectangle
+\sphinxstyleliteralstrong{\sphinxupquote{north}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Northern boundary of the SpaceTimeRectangle
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{start}} (\sphinxstyleliteralemphasis{\sphinxupquote{datetime.datetime}}) \textendash{} Start datetime of the SpaceTimeRectangle
+\sphinxstyleliteralstrong{\sphinxupquote{start}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{datetime}}}) \textendash{} Start datetime of the SpaceTimeRectangle
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{end}} (\sphinxstyleliteralemphasis{\sphinxupquote{datetime.datetime}}) \textendash{} End datetime of the SpaceTimeRectangle
+\sphinxstyleliteralstrong{\sphinxupquote{end}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{datetime}}}) \textendash{} End datetime of the SpaceTimeRectangle
 
 \end{itemize}
 
@@ -1211,15 +1212,15 @@ nearby SpaceTimeRecords.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{point}} ({\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{SpaceTimeRecord}}}}})
+\sphinxstyleliteralstrong{\sphinxupquote{point}} (\DUrole{sphinx_autodoc_typehints-type}{})
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{dist}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}\sphinxstyleliteralemphasis{\sphinxupquote{,}})
+\sphinxstyleliteralstrong{\sphinxupquote{dist}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}})
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{t\_dist}} (\sphinxstyleliteralemphasis{\sphinxupquote{datetime.timedelta}})
+\sphinxstyleliteralstrong{\sphinxupquote{t\_dist}} (\DUrole{sphinx_autodoc_typehints-type}{})
 
 \end{itemize}
 
@@ -1229,7 +1230,7 @@ nearby SpaceTimeRecords.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-True if the point is \textless{}= dist + max(dist(centre, corners))
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}
 
 \end{description}\end{quote}
 
@@ -1389,20 +1390,20 @@ the branch where they fall within the branch QuadTree’s boundary.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{boundary}} ({\hyperref[\detokenize{shape:geotrees.shape.Rectangle}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{Rectangle}}}}}) \textendash{} The bounding Rectangle of the QuadTree
+\sphinxstyleliteralstrong{\sphinxupquote{boundary}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} The bounding Rectangle of the QuadTree
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{capacity}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}) \textendash{} The capacity of each cell, if max\_depth is set then a cell at the
+\sphinxstyleliteralstrong{\sphinxupquote{capacity}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{int}}}) \textendash{} The capacity of each cell, if max\_depth is set then a cell at the
 maximum depth may contain more points than the capacity.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{depth}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}) \textendash{} The current depth of the cell. Initialises to zero if unset.
+\sphinxstyleliteralstrong{\sphinxupquote{depth}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{int}}}) \textendash{} The current depth of the cell. Initialises to zero if unset.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{max\_depth}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}\sphinxstyleliteralemphasis{\sphinxupquote{ | }}\sphinxstyleliteralemphasis{\sphinxupquote{None}}) \textendash{} The maximum depth of the QuadTree. If set, this can override the
+\sphinxstyleliteralstrong{\sphinxupquote{max\_depth}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{int}} | \DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}) \textendash{} The maximum depth of the QuadTree. If set, this can override the
 capacity for cells at the maximum depth.
 
 \end{itemize}
@@ -1423,7 +1424,7 @@ Divide the QuadTree
 \begin{quote}\begin{description}
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{None}}}
+\DUrole{sphinx_autodoc_typehints-type}{\DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}
 
 \end{description}\end{quote}
 
@@ -1444,7 +1445,7 @@ Insert a point into the QuadTree.
 \begin{quote}\begin{description}
 \sphinxlineitem{Parameters}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{point}} ({\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{Record}}}}}) \textendash{} The point to insert
+\sphinxstyleliteralstrong{\sphinxupquote{point}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} The point to insert
 
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
@@ -1452,7 +1453,7 @@ True if the point was inserted into the QuadTree
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-bool
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}
 
 \end{description}\end{quote}
 
@@ -1473,7 +1474,7 @@ Insert a point into a branch QuadTree.
 \begin{quote}\begin{description}
 \sphinxlineitem{Parameters}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{point}} ({\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{Record}}}}}) \textendash{} The point to insert
+\sphinxstyleliteralstrong{\sphinxupquote{point}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} The point to insert
 
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
@@ -1481,7 +1482,7 @@ True if the point was inserted into a branch QuadTree
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-bool
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}
 
 \end{description}\end{quote}
 
@@ -1535,28 +1536,28 @@ saving re\sphinxhyphen{}computation as a later step.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{point}} ({\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{Record}}}}}) \textendash{} The query point.
+\sphinxstyleliteralstrong{\sphinxupquote{point}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} The query point.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{dist}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} The distance for comparison. Note that Haversine distance is used
+\sphinxstyleliteralstrong{\sphinxupquote{dist}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} The distance for comparison. Note that Haversine distance is used
 as the distance metric as the query Record and QuadTree are
 assumed to lie on the surface of Earth.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{points}} (\sphinxstyleliteralemphasis{\sphinxupquote{Records}}\sphinxstyleliteralemphasis{\sphinxupquote{ | }}\sphinxstyleliteralemphasis{\sphinxupquote{None}}) \textendash{} List of Records already found. Most use cases will be to
+\sphinxstyleliteralstrong{\sphinxupquote{points}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}{\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxcode{\sphinxupquote{Record}}}}}{]} | \DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}) \textendash{} List of Records already found. Most use cases will be to
 not set this value, since it’s main use is for passing onto the
 branch QuadTrees.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{exclude\_self}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Optionally exclude the query point from the results if the query
+\sphinxstyleliteralstrong{\sphinxupquote{exclude\_self}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}) \textendash{} Optionally exclude the query point from the results if the query
 point is in the QuadTree
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{min\_dist}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Minimum distance used in comparison. Any points with distance less
+\sphinxstyleliteralstrong{\sphinxupquote{min\_dist}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Minimum distance used in comparison. Any points with distance less
 than this value will not be returned. Defaults to 0.0.
 
 \end{itemize}
@@ -1569,7 +1570,7 @@ returned Record.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-list{[}{\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{Record}}}{]}
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}{\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxcode{\sphinxupquote{Record}}}}}{]}}
 
 \end{description}\end{quote}
 
@@ -1591,7 +1592,7 @@ Rectangle
 \begin{quote}\begin{description}
 \sphinxlineitem{Parameters}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{rect}} ({\hyperref[\detokenize{shape:geotrees.shape.Rectangle}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{Rectangle}}}}})
+\sphinxstyleliteralstrong{\sphinxupquote{rect}} (\DUrole{sphinx_autodoc_typehints-type}{})
 
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
@@ -1600,7 +1601,7 @@ within the bounds of rect.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-list{[}{\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{Record}}}{]}
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}{\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxcode{\sphinxupquote{Record}}}}}{]}}
 
 \end{description}\end{quote}
 
@@ -1622,7 +1623,7 @@ Ellipse
 \begin{quote}\begin{description}
 \sphinxlineitem{Parameters}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{ellipse}} ({\hyperref[\detokenize{shape:geotrees.shape.Ellipse}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{Ellipse}}}}})
+\sphinxstyleliteralstrong{\sphinxupquote{ellipse}} (\DUrole{sphinx_autodoc_typehints-type}{})
 
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
@@ -1631,7 +1632,7 @@ within the bounds of ellipse.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-list{[}{\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{Record}}}{]}
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}{\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxcode{\sphinxupquote{Record}}}}}{]}}
 
 \end{description}\end{quote}
 
@@ -1652,7 +1653,7 @@ Redistribute all points to branches
 \begin{quote}\begin{description}
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{None}}}
+\DUrole{sphinx_autodoc_typehints-type}{\DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}
 
 \end{description}\end{quote}
 
@@ -1673,7 +1674,7 @@ Remove a Record from the QuadTree if it is in the QuadTree.
 \begin{quote}\begin{description}
 \sphinxlineitem{Parameters}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{point}} ({\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{Record}}}}}) \textendash{} The point to remove
+\sphinxstyleliteralstrong{\sphinxupquote{point}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} The point to remove
 
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
@@ -1681,7 +1682,7 @@ True if the point is removed
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-bool
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}
 
 \end{description}\end{quote}
 
@@ -1853,20 +1854,20 @@ Julian day, etc. as datetime values.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{boundary}} ({\hyperref[\detokenize{shape:geotrees.shape.SpaceTimeRectangle}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{SpaceTimeRectangle}}}}}) \textendash{} The bounding SpaceTimeRectangle of the OctTree
+\sphinxstyleliteralstrong{\sphinxupquote{boundary}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} The bounding SpaceTimeRectangle of the OctTree
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{capacity}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}) \textendash{} The capacity of each cell, if max\_depth is set then a cell at the
+\sphinxstyleliteralstrong{\sphinxupquote{capacity}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{int}}}) \textendash{} The capacity of each cell, if max\_depth is set then a cell at the
 maximum depth may contain more points than the capacity.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{depth}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}) \textendash{} The current depth of the cell. Initialises to zero if unset.
+\sphinxstyleliteralstrong{\sphinxupquote{depth}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{int}}}) \textendash{} The current depth of the cell. Initialises to zero if unset.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{max\_depth}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}\sphinxstyleliteralemphasis{\sphinxupquote{ | }}\sphinxstyleliteralemphasis{\sphinxupquote{None}}) \textendash{} The maximum depth of the OctTree. If set, this can override the
+\sphinxstyleliteralstrong{\sphinxupquote{max\_depth}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{int}} | \DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}) \textendash{} The maximum depth of the OctTree. If set, this can override the
 capacity for cells at the maximum depth.
 
 \end{itemize}
@@ -1902,7 +1903,7 @@ Insert a point into the OctTree.
 \begin{quote}\begin{description}
 \sphinxlineitem{Parameters}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{point}} (\sphinxstyleliteralemphasis{\sphinxupquote{SpaceTimSpaceTimeeRecord}}) \textendash{} The point to insert
+\sphinxstyleliteralstrong{\sphinxupquote{point}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} The point to insert
 
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
@@ -1910,7 +1911,7 @@ True if the point was inserted into the OctTree
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-bool
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}
 
 \end{description}\end{quote}
 
@@ -1931,7 +1932,7 @@ Insert a point into a branch OctTree.
 \begin{quote}\begin{description}
 \sphinxlineitem{Parameters}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{point}} ({\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{SpaceTimeRecord}}}}}) \textendash{} The point to insert
+\sphinxstyleliteralstrong{\sphinxupquote{point}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} The point to insert
 
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
@@ -1939,7 +1940,7 @@ True if the point was inserted into a branch OctTree
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-bool
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}
 
 \end{description}\end{quote}
 
@@ -1993,35 +1994,35 @@ convenience, saving re\sphinxhyphen{}computation as a later step.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{point}} ({\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{SpaceTimeRecord}}}}}) \textendash{} The query point.
+\sphinxstyleliteralstrong{\sphinxupquote{point}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} The query point.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{dist}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} The distance for comparison. Note that Haversine distance is used
+\sphinxstyleliteralstrong{\sphinxupquote{dist}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} The distance for comparison. Note that Haversine distance is used
 as the distance metric as the query SpaceTimeRecord and OctTree are
 assumed to lie on the surface of Earth.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{t\_dist}} (\sphinxstyleliteralemphasis{\sphinxupquote{datetime.timedelta}}) \textendash{} Max time gap between SpaceTimeRecords within the OctTree and the
+\sphinxstyleliteralstrong{\sphinxupquote{t\_dist}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{timedelta}}}) \textendash{} Max time gap between SpaceTimeRecords within the OctTree and the
 query SpaceTimeRecord. Can be numeric if the OctTree boundaries,
 SpaceTimeRecords, and query SpaceTimeRecord have numeric datetime
 values and ranges.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{points}} (\sphinxstyleliteralemphasis{\sphinxupquote{List}}\sphinxstyleliteralemphasis{\sphinxupquote{{[}}}{\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{SpaceTimeRecord}}}}}\sphinxstyleliteralemphasis{\sphinxupquote{{]} }}\sphinxstyleliteralemphasis{\sphinxupquote{| }}\sphinxstyleliteralemphasis{\sphinxupquote{None}}) \textendash{} List of SpaceTimeRecords already found. Most use cases will be to
+\sphinxstyleliteralstrong{\sphinxupquote{points}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}{\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{\sphinxcode{\sphinxupquote{SpaceTimeRecord}}}}}{]} | \DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}) \textendash{} List of SpaceTimeRecords already found. Most use cases will be to
 not set this value, since it’s main use is for passing onto the
 branch OctTrees.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{exclude\_self}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Optionally exclude the query point from the results if the query
+\sphinxstyleliteralstrong{\sphinxupquote{exclude\_self}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}) \textendash{} Optionally exclude the query point from the results if the query
 point is in the OctTree
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{min\_dist}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Minimum spatial distance used in comparison. Any points with
+\sphinxstyleliteralstrong{\sphinxupquote{min\_dist}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Minimum spatial distance used in comparison. Any points with
 distance less than this value will not be returned. Defaults to 0.0.
 
 \end{itemize}
@@ -2035,7 +2036,7 @@ the query SpaceTimeRecord.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-list{[}{\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{SpaceTimeRecord}}}{]}
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}{\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{\sphinxcode{\sphinxupquote{SpaceTimeRecord}}}}}{]}}
 
 \end{description}\end{quote}
 
@@ -2057,7 +2058,7 @@ SpaceTimeRectangle
 \begin{quote}\begin{description}
 \sphinxlineitem{Parameters}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{rect}} ({\hyperref[\detokenize{shape:geotrees.shape.SpaceTimeRectangle}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{SpaceTimeRectangle}}}}})
+\sphinxstyleliteralstrong{\sphinxupquote{rect}} (\DUrole{sphinx_autodoc_typehints-type}{})
 
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
@@ -2066,7 +2067,7 @@ within the bounds of rect.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-List{[}{\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{SpaceTimeRecord}}}{]}
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}{\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{\sphinxcode{\sphinxupquote{SpaceTimeRecord}}}}}{]}}
 
 \end{description}\end{quote}
 
@@ -2088,7 +2089,7 @@ SpaceTimeEllipse
 \begin{quote}\begin{description}
 \sphinxlineitem{Parameters}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{ellipse}} ({\hyperref[\detokenize{shape:geotrees.shape.SpaceTimeEllipse}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{SpaceTimeEllipse}}}}})
+\sphinxstyleliteralstrong{\sphinxupquote{ellipse}} (\DUrole{sphinx_autodoc_typehints-type}{})
 
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
@@ -2097,7 +2098,7 @@ within the bounds of ellipse.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-List{[}{\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{SpaceTimeRecord}}}{]}
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}{\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{\sphinxcode{\sphinxupquote{SpaceTimeRecord}}}}}{]}}
 
 \end{description}\end{quote}
 
@@ -2118,7 +2119,7 @@ Redistribute all points to branches
 \begin{quote}\begin{description}
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{None}}}
+\DUrole{sphinx_autodoc_typehints-type}{\DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}
 
 \end{description}\end{quote}
 
@@ -2139,7 +2140,7 @@ Remove a SpaceTimeRecord from the OctTree if it is in the OctTree.
 \begin{quote}\begin{description}
 \sphinxlineitem{Parameters}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{point}} ({\hyperref[\detokenize{record:geotrees.record.SpaceTimeRecord}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{SpaceTimeRecord}}}}}) \textendash{} The point to remove
+\sphinxstyleliteralstrong{\sphinxupquote{point}} (\DUrole{sphinx_autodoc_typehints-type}{}) \textendash{} The point to remove
 
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
@@ -2147,7 +2148,7 @@ True if the point is removed
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-bool
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}
 
 \end{description}\end{quote}
 
@@ -2279,16 +2280,16 @@ assigned to the branch.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{points}} (\sphinxstyleliteralemphasis{\sphinxupquote{list}}\sphinxstyleliteralemphasis{\sphinxupquote{{[}}}{\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{Record}}}}}\sphinxstyleliteralemphasis{\sphinxupquote{{]}}}) \textendash{} A list of geotrees.Record instances.
+\sphinxstyleliteralstrong{\sphinxupquote{points}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{list}}{[}{\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxcode{\sphinxupquote{Record}}}}}{]}}) \textendash{} A list of geotrees.Record instances.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{depth}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}) \textendash{} The current depth of the KDTree, you should set this to 0, it is used
+\sphinxstyleliteralstrong{\sphinxupquote{depth}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{int}}}) \textendash{} The current depth of the KDTree, you should set this to 0, it is used
 internally.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{max\_depth}} (\sphinxstyleliteralemphasis{\sphinxupquote{int}}) \textendash{} The maximum depth of the KDTree. The leaf nodes will have depth no
+\sphinxstyleliteralstrong{\sphinxupquote{max\_depth}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{int}}}) \textendash{} The maximum depth of the KDTree. The leaf nodes will have depth no
 larger than this value. Leaf nodes will not be created if there is
 only 1 point in the branch.
 
@@ -2355,7 +2356,7 @@ Find the nearest Record within the KDTree to a query Record
 \begin{quote}\begin{description}
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{Tuple}}{[}\sphinxcode{\sphinxupquote{List}}{[}{\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxcode{\sphinxupquote{Record}}}}}{]}, \sphinxcode{\sphinxupquote{float}}{]}}
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{tuple}}{[}\sphinxcode{\sphinxupquote{list}}{[}{\hyperref[\detokenize{record:geotrees.record.Record}]{\sphinxcrossref{\sphinxcode{\sphinxupquote{Record}}}}}{]}, \sphinxcode{\sphinxupquote{float}}{]}}
 
 \end{description}\end{quote}
 
@@ -2398,19 +2399,19 @@ Construct a great circle path between a pair of positions.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon0}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude of start position.
+\sphinxstyleliteralstrong{\sphinxupquote{lon0}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of start position.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat0}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Latitude of start position.
+\sphinxstyleliteralstrong{\sphinxupquote{lat0}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude of start position.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon1}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude of end position.
+\sphinxstyleliteralstrong{\sphinxupquote{lon1}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of end position.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat1}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Latitude of end position.
+\sphinxstyleliteralstrong{\sphinxupquote{lat1}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude of end position.
 
 \item {}
 \sphinxAtStartPar
@@ -2435,11 +2436,11 @@ Compute distance from the GreatCircle to a point on the sphere.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude of the position to test.
+\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of the position to test.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude of the position to test.
+\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of the position to test.
 
 \end{itemize}
 
@@ -2449,7 +2450,7 @@ Minimum distance between point and the GreatCircle arc.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-float
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}
 
 \end{description}\end{quote}
 
@@ -2480,11 +2481,11 @@ the sphere are identical.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{other}} ({\hyperref[\detokenize{users_guide:geotrees.great_circle.GreatCircle}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{GreatCircle}}}}}) \textendash{} Intersecting GreatCircle object
+\sphinxstyleliteralstrong{\sphinxupquote{other}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{object}}}) \textendash{} Intersecting GreatCircle object
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{epsilon}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Threshold for intersection
+\sphinxstyleliteralstrong{\sphinxupquote{epsilon}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Threshold for intersection
 
 \end{itemize}
 
@@ -2494,7 +2495,7 @@ Position of intersection
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-(float, float) | None
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{tuple}}{[}\sphinxcode{\sphinxupquote{float}}, \sphinxcode{\sphinxupquote{float}}{]} | \DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}
 
 \end{description}\end{quote}
 
@@ -2524,11 +2525,11 @@ formed by the two intersecting great circle objects.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{other}} ({\hyperref[\detokenize{users_guide:geotrees.great_circle.GreatCircle}]{\sphinxcrossref{\sphinxstyleliteralemphasis{\sphinxupquote{GreatCircle}}}}}) \textendash{} Intersecting GreatCircle object
+\sphinxstyleliteralstrong{\sphinxupquote{other}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{object}}}) \textendash{} Intersecting GreatCircle object
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{epsilon}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Threshold for intersection
+\sphinxstyleliteralstrong{\sphinxupquote{epsilon}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Threshold for intersection
 
 \end{itemize}
 
@@ -2538,7 +2539,7 @@ Intersection angle in degrees
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-float | None
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}} | \DUrole{highlight}{\DUrole{sphinx_autodoc_typehints-value}{\sphinxcode{\sphinxupquote{\DUrole{kc}{None}}}}}}
 
 \end{description}\end{quote}
 
@@ -2563,25 +2564,25 @@ Get lon, and lat from cartesian coordinates.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{x}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} x coordinate
+\sphinxstyleliteralstrong{\sphinxupquote{x}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} x coordinate
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{y}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} y coordinate
+\sphinxstyleliteralstrong{\sphinxupquote{y}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} y coordinate
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{z}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} z coordinate
+\sphinxstyleliteralstrong{\sphinxupquote{z}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} z coordinate
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{to\_radians}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Return angles in radians. Otherwise return values in degrees.
+\sphinxstyleliteralstrong{\sphinxupquote{to\_radians}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}) \textendash{} Return angles in radians. Otherwise return values in degrees.
 
 \end{itemize}
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{Tuple}}{[}\sphinxcode{\sphinxupquote{float}}, \sphinxcode{\sphinxupquote{float}}{]}}
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{tuple}}{[}\sphinxcode{\sphinxupquote{float}}, \sphinxcode{\sphinxupquote{float}}{]}}
 
 \sphinxlineitem{Returns}
 \sphinxAtStartPar
@@ -2622,11 +2623,11 @@ behaviour assumes lon and lat, so converts to radians. Set
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude.
+\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Latitude.
+\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude.
 
 \item {}
 \sphinxAtStartPar
@@ -2634,11 +2635,11 @@ behaviour assumes lon and lat, so converts to radians. Set
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{to\_radians}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Convert lon and lat to radians.
+\sphinxstyleliteralstrong{\sphinxupquote{to\_radians}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}) \textendash{} Convert lon and lat to radians.
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{normalised}} (\sphinxstyleliteralemphasis{\sphinxupquote{bool}}) \textendash{} Return normalised vector (ignore R value).
+\sphinxstyleliteralstrong{\sphinxupquote{normalised}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{bool}}}) \textendash{} Return normalised vector (ignore R value).
 
 \end{itemize}
 
@@ -2648,7 +2649,7 @@ x, y, z cartesian coordinates.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-(float, float, float)
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{tuple}}{[}\sphinxcode{\sphinxupquote{float}}, \sphinxcode{\sphinxupquote{float}}, \sphinxcode{\sphinxupquote{float}}{]}}
 
 \end{description}\end{quote}
 
@@ -2680,19 +2681,19 @@ Duplicated from geo\sphinxhyphen{}py
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon0}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}\sphinxstyleliteralemphasis{\sphinxupquote{,}}) \textendash{} Longitude of start point
+\sphinxstyleliteralstrong{\sphinxupquote{lon0}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of start point
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat0}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}\sphinxstyleliteralemphasis{\sphinxupquote{,}}) \textendash{} Latitude of start point
+\sphinxstyleliteralstrong{\sphinxupquote{lat0}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude of start point
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon1}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}\sphinxstyleliteralemphasis{\sphinxupquote{,}}) \textendash{} Longitude of target point
+\sphinxstyleliteralstrong{\sphinxupquote{lon1}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of target point
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat1}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}\sphinxstyleliteralemphasis{\sphinxupquote{,}}) \textendash{} Latitude of target point
+\sphinxstyleliteralstrong{\sphinxupquote{lat1}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude of target point
 
 \end{itemize}
 
@@ -2702,7 +2703,7 @@ Duplicated from geo\sphinxhyphen{}py
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-float
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}
 
 \end{description}\end{quote}
 
@@ -2731,19 +2732,19 @@ Duplicated from geo\sphinxhyphen{}py
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude of initial position
+\sphinxstyleliteralstrong{\sphinxupquote{lon}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of initial position
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Latitude of initial position
+\sphinxstyleliteralstrong{\sphinxupquote{lat}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude of initial position
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{bearing}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Direction of track
+\sphinxstyleliteralstrong{\sphinxupquote{bearing}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Direction of track
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{distance}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Distance to travel
+\sphinxstyleliteralstrong{\sphinxupquote{distance}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Distance to travel
 
 \end{itemize}
 
@@ -2753,7 +2754,7 @@ Duplicated from geo\sphinxhyphen{}py
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-tuple{[}float, float{]}
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{tuple}}{[}\sphinxcode{\sphinxupquote{float}}, \sphinxcode{\sphinxupquote{float}}{]}}
 
 \end{description}\end{quote}
 
@@ -2775,19 +2776,19 @@ Compute great circle distance on earth surface between two locations.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon0}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude of position 0
+\sphinxstyleliteralstrong{\sphinxupquote{lon0}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of position 0
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat0}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Latitude of position 0
+\sphinxstyleliteralstrong{\sphinxupquote{lat0}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude of position 0
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon1}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude of position 1
+\sphinxstyleliteralstrong{\sphinxupquote{lon1}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of position 1
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat1}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Latitude of position 1
+\sphinxstyleliteralstrong{\sphinxupquote{lat1}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude of position 1
 
 \end{itemize}
 
@@ -2797,7 +2798,7 @@ Compute great circle distance on earth surface between two locations.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-float
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}
 
 \end{description}\end{quote}
 
@@ -2819,19 +2820,19 @@ Compute Haversine distance between two points.
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon0}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude of position 0
+\sphinxstyleliteralstrong{\sphinxupquote{lon0}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of position 0
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat0}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Latitude of position 0
+\sphinxstyleliteralstrong{\sphinxupquote{lat0}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude of position 0
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon1}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude of position 1
+\sphinxstyleliteralstrong{\sphinxupquote{lon1}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of position 1
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat1}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Latitude of position 1
+\sphinxstyleliteralstrong{\sphinxupquote{lat1}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude of position 1
 
 \end{itemize}
 
@@ -2841,7 +2842,7 @@ Compute Haversine distance between two points.
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-float
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}
 
 \end{description}\end{quote}
 
@@ -2863,19 +2864,19 @@ Compute the midpoint of a great circle track
 \sphinxlineitem{Parameters}\begin{itemize}
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon0}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude of position 0
+\sphinxstyleliteralstrong{\sphinxupquote{lon0}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of position 0
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat0}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Latitude of position 0
+\sphinxstyleliteralstrong{\sphinxupquote{lat0}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude of position 0
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lon1}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Longitude of position 1
+\sphinxstyleliteralstrong{\sphinxupquote{lon1}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Longitude of position 1
 
 \item {}
 \sphinxAtStartPar
-\sphinxstyleliteralstrong{\sphinxupquote{lat1}} (\sphinxstyleliteralemphasis{\sphinxupquote{float}}) \textendash{} Latitude of position 1
+\sphinxstyleliteralstrong{\sphinxupquote{lat1}} (\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{float}}}) \textendash{} Latitude of position 1
 
 \end{itemize}
 
@@ -2885,7 +2886,7 @@ Positions of midpoint between position 0 and position 1
 
 \sphinxlineitem{Return type}
 \sphinxAtStartPar
-lon, lat
+\DUrole{sphinx_autodoc_typehints-type}{\sphinxcode{\sphinxupquote{tuple}}{[}\sphinxcode{\sphinxupquote{float}}, \sphinxcode{\sphinxupquote{float}}{]}}
 
 \end{description}\end{quote}
 

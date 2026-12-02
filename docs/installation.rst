@@ -2,7 +2,7 @@
 Installation
 ============
 
-``geotrees`` is available on PyPI. Versions of python between 3.9 and 3.14, inclusive, are supported,
+``geotrees`` is available on PyPI. Versions of python between 3.11 and 3.15, inclusive, are supported,
 however the recommended version of python is 3.13.
 
 We recommend the installation of ``geotrees`` using the uv_ package manager, however it can be installed using

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0 (Unreleased)
+## 1.2.0 (2026-12-02)
 
 Contributors to this version: Joseph Siddons (@jtsiddons)
 

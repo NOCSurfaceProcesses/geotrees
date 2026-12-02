@@ -2,7 +2,7 @@
 
 Python module containing useful functions and classes for Spatial Analysis.
 
-Tested on Python versions 3.9 to 3.14.
+Tested on Python versions 3.11 to 3.15.
 
 ## Installation
 
@@ -22,7 +22,7 @@ notebooks are `ipykernel` and `polars`.
 For example, finding the closest time value in a list of _sorted_ time values:
 
 ```python
-def find_nearest(vals: list[Numeric], test: list[Numeric]) -> list[int]:
+def find_nearest(vals: list[NumericOrDatetime], test: list[NumericOrDatetime]) -> list[int]:
     ...
 ```
 

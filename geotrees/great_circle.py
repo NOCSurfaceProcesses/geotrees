@@ -19,8 +19,6 @@ Constructors and methods for interacting with GreatCircle objects, including
 comparisons between GreatCircle objects.
 """
 
-from typing import Optional, Tuple
-
 import numpy as np
 
 from geotrees.distance_metrics import bearing, gcd_slc
@@ -31,7 +29,7 @@ def cartesian_to_lonlat(
     y: float,
     z: float,
     to_radians: bool = False,
-) -> Tuple[float, float]:
+) -> tuple[float, float]:
     """
     Get lon, and lat from cartesian coordinates.
 
@@ -70,7 +68,7 @@ def polar_to_cartesian(
     radius: float = 6371,
     to_radians: bool = True,
     normalised: bool = True,
-) -> Tuple[float, float, float]:
+) -> tuple[float, float, float]:
     """
     Convert from polars coordinates to cartesian.
 
@@ -211,8 +209,10 @@ class GreatCircle:
         )
 
     def intersection(
-        self, other: object, epsilon: float = 0.01
-    ) -> Optional[Tuple[float, float]]:
+        self,
+        other: object,
+        epsilon: float = 0.01,
+    ) -> tuple[float, float] | None:
         """
         Determine intersection position with another GreatCircle.
 
@@ -257,7 +257,7 @@ class GreatCircle:
         self,
         other: object,
         epsilon: float = 0.01,
-    ) -> Optional[float]:
+    ) -> float | None:
         """
         Get angle of intersection with another GreatCircle.
 
